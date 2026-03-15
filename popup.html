@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Fairy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-fairy">🧚‍♀️</div>
+    <div>
+      <h1 class="header-title">Focus Fairy</h1>
+      <p class="header-sub">Your magical study companion 🌸</p>
+    </div>
+  </header>
+
+  <!-- ── Stats row ───────────────────────────────────────── -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <span class="stat-value" id="stat-streak">—</span>
+      <span class="stat-label">🔥 Streak</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-today">—</span>
+      <span class="stat-label">✅ Today</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-total">—</span>
+      <span class="stat-label">🏆 Total</span>
+    </div>
+  </section>
+
+  <!-- ── Pomodoro Timer ──────────────────────────────────── -->
+  <section class="card">
+    <h2 class="card-title">⏱ Pomodoro Timer</h2>
+    <div class="timer-display" id="timer-display">30:00</div>
+    <p class="timer-phase" id="timer-phase">Ready to focus 🌷</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-start-pomodoro">Start Focus ✨</button>
+      <button class="btn btn-ghost"   id="btn-stop-pomodoro">Stop</button>
+    </div>
+  </section>
+
+  <!-- ── Motivational Quotes ─────────────────────────────── -->
+  <section class="card">
+    <h2 class="card-title">💬 My Quotes</h2>
+    <div class="quotes-list" id="quotes-list"></div>
+    <div class="add-quote-row">
+      <input
+        type="text"
+        id="quote-input"
+        class="quote-input"
+        placeholder="Add your own quote... 🌸"
+        maxlength="120"
+      />
+      <button class="btn btn-accent" id="btn-add-quote">Add</button>
+    </div>
+    <p class="quote-hint" id="quote-hint"></p>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer class="footer">
+    Made with 💕 by Focus Fairy · Stay consistent!
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

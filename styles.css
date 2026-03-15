@@ -1,0 +1,290 @@
+/* ============================================================
+   Focus Fairy — styles.css
+   Cute pink theme for the popup UI
+   ============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #ff85a1;
+  --pink-light: #ffb6c1;
+  --pink-pale:  #fff0f5;
+  --pink-dark:  #e75480;
+  --pink-deep:  #c06080;
+  --border:     #ffd6e0;
+  --text:       #7a3f55;
+  --muted:      #c9909f;
+  --white:      #ffffff;
+  --radius:     18px;
+}
+
+body {
+  width: 340px;
+  background: #fff5f8;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px 14px;
+  background: linear-gradient(135deg, #ffe4ee, #ffd6e7);
+  border-bottom: 2px solid var(--border);
+}
+
+.header-fairy {
+  font-size: 36px;
+  animation: popup-float 3s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes popup-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  letter-spacing: -0.3px;
+}
+
+.header-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+  font-weight: 600;
+}
+
+/* ── Stats row ────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 2px solid var(--border);
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background 0.2s;
+}
+
+.stat-card:hover { background: var(--pink-pale); }
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--border);
+  background: var(--white);
+  margin: 8px 10px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(255, 133, 161, 0.1);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  margin-bottom: 12px;
+  letter-spacing: 0.2px;
+}
+
+/* ── Timer ────────────────────────────────────────────────── */
+.timer-display {
+  font-size: 44px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.timer-phase {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* ── Button row ───────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 133, 161, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(255, 133, 161, 0.5);
+}
+
+.btn-ghost {
+  background: var(--pink-pale);
+  color: var(--muted);
+  border: 2px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--pink-light);
+  color: var(--pink-dark);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  color: #fff;
+  padding: 10px 18px;
+  flex: none;
+  box-shadow: 0 4px 14px rgba(255, 133, 161, 0.3);
+}
+
+/* ── Quotes list ──────────────────────────────────────────── */
+.quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 130px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.quotes-list::-webkit-scrollbar       { width: 4px; }
+.quotes-list::-webkit-scrollbar-track { background: transparent; }
+.quotes-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.quote-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--pink-pale);
+  border-radius: 12px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  font-size: 12px;
+  color: var(--pink-deep);
+  font-weight: 600;
+  animation: quote-fade-in 0.25s ease;
+}
+
+@keyframes quote-fade-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.quote-text { flex: 1; line-height: 1.45; }
+
+.quote-delete {
+  background: transparent;
+  border: none;
+  color: var(--border);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.quote-delete:hover { color: var(--pink-dark); }
+
+/* ── Add quote row ────────────────────────────────────────── */
+.add-quote-row {
+  display: flex;
+  gap: 8px;
+}
+
+.quote-input {
+  flex: 1;
+  background: var(--pink-pale);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 14px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.quote-input::placeholder { color: var(--muted); }
+.quote-input:focus         { border-color: var(--pink); }
+
+.quote-hint {
+  font-size: 11px;
+  color: #ff85a1;
+  margin-top: 6px;
+  min-height: 14px;
+  font-weight: 700;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+  padding: 10px 18px;
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffe4ee, #ffd6e7);
+}
+
+/* ── Active timer pulse ───────────────────────────────────── */
+.timer-active .timer-display {
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
